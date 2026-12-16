@@ -94,14 +94,47 @@ pre#preview{background:var(--card);border:1px solid var(--line);border-radius:va
 #msg{min-height:1.5em}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b1f1c;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:90vw}
 @media(max-width:700px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.exp{grid-template-columns:1fr}.topic{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- 貓咪 ---------- */
+body{background-color:#f7f8f6;background-image:radial-gradient(#e4ebe6 1.2px,transparent 1.2px);background-size:22px 22px}
+.cat{display:block;overflow:visible}
+.cat .tail{transform-box:view-box;transform-origin:150px 170px;animation:wag 2.6s ease-in-out infinite}
+.cat .head{transform-box:view-box;transform-origin:100px 130px;animation:tilt 8s ease-in-out infinite}
+.cat .bodyg{transform-box:view-box;transform-origin:100px 195px;animation:breathe 3.2s ease-in-out infinite}
+.cat .earL{transform-box:view-box;transform-origin:68px 52px;animation:twitch 7s ease-in-out infinite}
+.cat .earR{transform-box:view-box;transform-origin:132px 52px;animation:twitch 9s ease-in-out infinite 2s}
+.cat .open{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.cat .closed,.cat .happy-eyes,.cat .zzz{display:none}
+.cat.sleep .open{display:none}.cat.sleep .closed{display:inline}.cat.sleep .zzz{display:inline}
+.cat.sleep .tail{animation-duration:5s}.cat.sleep .head{animation:none}
+.cat.happy .open{display:none}.cat.happy .happy-eyes{display:inline}
+.cat.happy .head{animation:hop .5s ease-in-out 2}
+.cat .zzz text{font:700 20px sans-serif;fill:#7c8a83;animation:zz 2.6s ease-in-out infinite}
+.cat .zzz text:nth-child(2){animation-delay:.9s;font-size:15px}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes tilt{0%,80%,100%{transform:rotate(0)}86%,94%{transform:rotate(-7deg)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
+@keyframes twitch{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-14deg)}96%{transform:rotate(4deg)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes hop{50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.logo-cat{width:44px;height:44px;flex:none}
+.login-cat{width:150px;height:150px;margin:0 auto 4px}
+.empty .empty-cat{width:170px;height:170px;margin:0 auto 8px}
+#buddy{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));width:92px;height:92px;z-index:15;cursor:pointer;background:none;border:0;padding:0;min-height:0;-webkit-tap-highlight-color:transparent}
+#buddy:hover{border:0}
+#bubble{position:fixed;right:96px;bottom:calc(62px + env(safe-area-inset-bottom));background:#fff;border:2px solid var(--em);border-radius:16px 16px 4px 16px;padding:6px 12px;font-weight:700;font-size:15px;z-index:16;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+main{padding-bottom:120px}
+.chgrp>h2::before{content:"";width:20px;height:20px;flex:none;align-self:center;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%2300875a'%3E%3Cellipse cx='12' cy='16' rx='5.5' ry='4.5'/%3E%3Ccircle cx='5.5' cy='10' r='2.3'/%3E%3Ccircle cx='9.5' cy='6' r='2.3'/%3E%3Ccircle cx='14.5' cy='6' r='2.3'/%3E%3Ccircle cx='18.5' cy='10' r='2.3'/%3E%3C/g%3E%3C/svg%3E")}
+@media(max-width:700px){#buddy{width:76px;height:76px}#bubble{right:82px;bottom:calc(52px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.cat *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="preview-bar">預覽版：確認沒問題後才會上傳正式網頁</div>
 
 <section id="login" class="hide">
-  <h1 style="font-size:26px;margin-bottom:6px">論文 AI 大腦</h1>
+  <div class="cat-slot login-cat" data-cat=""></div>
+  <h1 style="font-size:26px;margin-bottom:6px;text-align:center">論文 AI 大腦</h1>
   <p class="muted" style="margin:0 0 16px">用飲食日記同一組信箱和密碼登入。論文資料只有你的帳號看得到。</p>
   <form class="card" id="loginForm">
     <div><label for="em">信箱</label><input id="em" type="email" autocomplete="username" required></div>
@@ -113,6 +146,7 @@ pre#preview{background:var(--card);border:1px solid var(--line);border-radius:va
 
 <div id="app" class="hide">
 <header class="top"><div class="wrap">
+  <div class="cat-slot logo-cat" data-cat="head"></div>
   <h1>論文 <span>AI</span> 大腦</h1>
   <div class="right"><span id="who"></span><button class="sm" id="reload">重新整理</button><button class="sm" id="logout">登出</button></div>
 </div></header>
@@ -176,6 +210,8 @@ pre#preview{background:var(--card);border:1px solid var(--line);border-radius:va
 </main>
 </div>
 
+<button id="buddy" class="cat-slot" data-cat="" aria-label="貓咪：點我一下" type="button"></button>
+<div id="bubble" class="hide" aria-live="polite"></div>
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -192,6 +228,53 @@ const okUrl=u=>/^https:\/\//.test(u||"");
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 let user=null,entries=[],cfg={topic:DEFAULT_TOPIC};
 
+// ---------- 貓咪（依照家裡銀灰虎斑白貓畫的 Q 版）
+function catSVG(mode){
+  const G="#9aa0a6",D="#555b62",W="#ffffff",P="#f5b3c1",N="#f09bb0",E="#a9c76a";
+  const head=`<g class="head">
+    <g class="earL"><path d="M50 70 L46 14 Q48 10 53 13 L92 46 Z" fill="${G}"/><path d="M57 62 L55 26 L84 48 Z" fill="${P}"/></g>
+    <g class="earR"><path d="M150 70 L154 14 Q152 10 147 13 L108 46 Z" fill="${G}"/><path d="M143 62 L145 26 L116 48 Z" fill="${P}"/></g>
+    <ellipse cx="100" cy="92" rx="64" ry="56" fill="${G}"/>
+    <path d="M100 52 C94 66 90 84 76 98 C62 112 70 140 100 140 C130 140 138 112 124 98 C110 84 106 66 100 52 Z" fill="${W}"/>
+    <g stroke="${D}" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M86 44 L89 60"/><path d="M100 40 L100 56"/><path d="M114 44 L111 60"/>
+      <path d="M42 86 L54 88"/><path d="M40 100 L53 99"/><path d="M158 86 L146 88"/><path d="M160 100 L147 99"/>
+    </g>
+    <ellipse cx="62" cy="112" rx="11" ry="6" fill="${P}" opacity=".55"/><ellipse cx="138" cy="112" rx="11" ry="6" fill="${P}" opacity=".55"/>
+    <g class="open">
+      <ellipse cx="76" cy="92" rx="13" ry="15" fill="${E}"/><ellipse cx="124" cy="92" rx="13" ry="15" fill="${E}"/>
+      <ellipse cx="77" cy="94" rx="6" ry="11" fill="#1e2a22"/><ellipse cx="123" cy="94" rx="6" ry="11" fill="#1e2a22"/>
+      <circle cx="81" cy="86" r="4.2" fill="#fff"/><circle cx="127" cy="86" r="4.2" fill="#fff"/>
+      <circle cx="73" cy="99" r="2" fill="#fff"/><circle cx="119" cy="99" r="2" fill="#fff"/>
+    </g>
+    <g class="closed" stroke="${D}" stroke-width="4" stroke-linecap="round" fill="none"><path d="M64 94 Q76 102 88 94"/><path d="M112 94 Q124 102 136 94"/></g>
+    <g class="happy-eyes" stroke="${D}" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M64 96 Q76 82 88 96"/><path d="M112 96 Q124 82 136 96"/></g>
+    <path d="M93 112 Q100 108 107 112 Q103 119 100 120 Q97 119 93 112 Z" fill="${N}"/>
+    <path d="M100 120 Q100 126 93 128 M100 120 Q100 126 107 128" stroke="${D}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <g stroke="#c7ccd1" stroke-width="2" stroke-linecap="round"><path d="M70 118 L38 112"/><path d="M70 124 L40 128"/><path d="M130 118 L162 112"/><path d="M130 124 L160 128"/></g>
+  </g>`;
+  if(mode==="head")return `<svg class="cat" viewBox="30 4 140 144" aria-hidden="true">${head}</svg>`;
+  return `<svg class="cat${mode==="sleep"?" sleep":""}" viewBox="0 0 200 210" aria-hidden="true">
+    <g class="tail"><path d="M146 176 C182 170 190 130 172 112" stroke="${G}" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M176 150 L186 146 M180 130 L190 128" stroke="${D}" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="bodyg"><ellipse cx="100" cy="166" rx="56" ry="40" fill="${G}"/>
+      <ellipse cx="100" cy="172" rx="36" ry="32" fill="${W}"/>
+      <path d="M52 150 L62 152 M50 166 L60 166" stroke="${D}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="200" rx="16" ry="10" fill="${W}"/><ellipse cx="120" cy="200" rx="16" ry="10" fill="${W}"/>
+      <path d="M74 202 L74 206 M80 203 L80 207 M114 202 L114 206 M120 203 L120 207" stroke="#d6d9dc" stroke-width="2" stroke-linecap="round"/></g>
+    ${head}
+    <g class="zzz"><text x="156" y="44">Z</text><text x="174" y="26">z</text></g>
+  </svg>`;
+}
+function fillCats(root){(root||document).querySelectorAll(".cat-slot").forEach(el=>{if(!el.dataset.done){el.innerHTML=catSVG(el.dataset.cat);el.dataset.done="1"}})}
+fillCats();
+const MEOW=["喵～","喵嗚！","今天也加油喵","呼嚕呼嚕…","查到文獻了嗎？喵"];
+$("#buddy").onclick=()=>{
+  const svg=$("#buddy svg"),b=$("#bubble");
+  svg.classList.add("happy");b.textContent=MEOW[Math.floor(Math.random()*MEOW.length)];b.classList.remove("hide");
+  clearTimeout(window._mw);window._mw=setTimeout(()=>{svg.classList.remove("happy");b.classList.add("hide")},1800);
+};
+
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.remove("hide");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.add("hide"),2600)}
 
 // ---------- auth
@@ -199,9 +282,9 @@ async function boot(){
   const {data:{session}}=await sb.auth.getSession();
   if(session){user=session.user;showApp()}else showLogin();
 }
-function showLogin(){$("#login").classList.remove("hide");$("#app").classList.add("hide")}
+function showLogin(){$("#login").classList.remove("hide");$("#app").classList.add("hide");$("#buddy").classList.add("hide")}
 async function showApp(){
-  $("#login").classList.add("hide");$("#app").classList.remove("hide");
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#buddy").classList.remove("hide");
   $("#who").textContent=user.email||"";
   await load();
 }
@@ -286,7 +369,7 @@ function renderEntry(en){
 $("#fch").innerHTML=`<option value="">全部章節</option>`+CH.map(c=>`<option>${esc(c)}</option>`).join("");
 function renderLib(){
   const f=$("#find").value.trim().toLowerCase(),fc=$("#fch").value;
-  if(!entries.length){$("#lib").innerHTML='<div class="empty">還沒有任何統整。<br>在 Claude 對話裡傳「問題」和「章節」就會開始。</div>';return}
+  if(!entries.length){$("#lib").innerHTML='<div class="empty"><div class="cat-slot empty-cat" data-cat="sleep"></div>還沒有任何統整，貓咪先睡一下。<br>在 Claude 對話裡傳「問題」和「章節」就會開始。</div>';fillCats($("#lib"));return}
   const list=entries.filter(e=>(!fc||e.ch===fc)&&(!f||JSON.stringify([e.q,e.syn]).toLowerCase().includes(f)));
   const chs=[...CH,...new Set(list.map(e=>e.ch).filter(c=>!CH.includes(c)))];
   $("#lib").innerHTML=chs.map(c=>{const g=list.filter(e=>(e.ch||"其他／待分類")===c);if(!g.length)return"";
