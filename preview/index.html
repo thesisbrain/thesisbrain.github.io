@@ -498,7 +498,7 @@ const catOf=e=>CATEG.includes(e.cat)?e.cat:THESIS;
 let curCat=(()=>{try{const v=localStorage.getItem("tb-cat");return CATEG.includes(v)?v:THESIS}catch(_){return THESIS}})();
 const inCat=()=>entries.filter(e=>catOf(e)===curCat);
 const grpOf=e=>catOf(e)===THESIS?(CH.includes(e.ch)?e.ch:"其他／待分類"):((e.ch||"").trim()||"未分組");
-function groupsOf(cat){const g=[...new Set(entries.filter(e=>catOf(e)===cat).map(grpOf))];return cat===THESIS?[...CH,...g.filter(x=>!CH.includes(x))]:g}
+function groupsOf(cat){const g=[...new Set([...(cfg.groups?.[cat]||[]),...entries.filter(e=>catOf(e)===cat).map(grpOf)])];return cat===THESIS?[...CH,...g.filter(x=>!CH.includes(x))]:g}
 function renderCats(){
   $("#cats").innerHTML=CATEG.map(c=>{const n=entries.filter(e=>catOf(e)===c).length;return `<button type="button" data-cat-tab="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}${n?`<span>${n}</span>`:""}</button>`}).join("");
   $("#topicCard").classList.toggle("hide",curCat!==THESIS);
@@ -514,8 +514,8 @@ function renderLib(){
   if(!all.length){$("#lib").innerHTML=`<div class="empty"><div class="cat-slot empty-cat" data-cat="bed"></div>「${esc(curCat)}」還沒有任何統整，貓咪先睡一下。<br>在 Claude 對話裡傳「類別」「問題」和「${curCat===THESIS?"章節":"分組"}」就會開始。</div>`;fillCats($("#lib"));return}
   const list=all.filter(e=>(!fc||grpOf(e)===fc)&&(!f||JSON.stringify([e.q,e.syn]).toLowerCase().includes(f)));
   const gs=[...new Set([...groupsOf(curCat),...list.map(grpOf)])];
-  $("#lib").innerHTML=gs.map(c=>{const g=list.filter(e=>grpOf(e)===c);if(!g.length)return"";
-    return `<div class="chgrp"><h2>${esc(c)} <small>${g.length} 筆</small></h2>${g.map(e=>{const rs=e.syn?.refs||[],ok=rs.filter(r=>r.v?.s==="查到").length;
+  $("#lib").innerHTML=gs.map(c=>{const g=list.filter(e=>grpOf(e)===c);if(!g.length&&!(cfg.groups?.[curCat]||[]).includes(c))return"";
+    return `<div class="chgrp"><h2>${esc(c)} <small>${g.length?g.length+" 筆":"尚無資料"}</small></h2>${g.map(e=>{const rs=e.syn?.refs||[],ok=rs.filter(r=>r.v?.s==="查到").length;
       return `<details class="ent" data-id="${esc(e.id)}"><summary><b>${esc(e.q||e.syn?.summary||"（未命名）")}</b><span class="muted">文獻 ${ok}/${rs.length} 已查證｜${e.created?new Date(e.created).toLocaleDateString("zh-TW"):""}</span></summary><div class="body"></div></details>`}).join("")}</div>`}).join("")||'<div class="empty">沒有符合的結果。</div>';
   document.querySelectorAll("details.ent").forEach(d=>d.addEventListener("toggle",()=>{const b=d.querySelector(".body");if(d.open&&!b.innerHTML){const en=entries.find(x=>x.id===d.dataset.id);if(en)b.innerHTML=renderEntry(en)}}));
 }
