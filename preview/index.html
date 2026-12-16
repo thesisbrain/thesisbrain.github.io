@@ -241,7 +241,7 @@ main{padding-bottom:120px}
       <h3>新增一筆統整</h3>
       <p class="muted" style="margin:6px 0 0">在 Claude 對話裡傳：</p>
       <ol>
-        <li><code>類別：＿＿＿</code>（畢業論文、碩一上 課程報告、碩一下 課程報告、碩二上 課程報告、碩二下 課程報告、教育學程、教檢）</li>
+        <li><code>類別：＿＿＿</code>（畢業論文、碩專一上 課程報告、碩專一下 課程報告、碩專二上 課程報告、碩專二下 課程報告、教育學程、教檢）</li>
         <li><code>問題：＿＿＿</code></li>
         <li><code>章節／分組：＿＿＿</code>（論文寫章節，例如第二章 文獻探討；報告寫報告名稱；教育學程、教檢寫科目）</li>
       </ol>
@@ -492,7 +492,7 @@ function renderEntry(en){
 
 // ---------- library
 // ---------- 類別
-const CATEG=["畢業論文","碩一上 課程報告","碩一下 課程報告","碩二上 課程報告","碩二下 課程報告","教育學程","教檢"];
+const CATEG=["畢業論文","碩專一上 課程報告","碩專一下 課程報告","碩專二上 課程報告","碩專二下 課程報告","教育學程","教檢"];
 const THESIS="畢業論文";
 const catOf=e=>CATEG.includes(e.cat)?e.cat:THESIS;
 let curCat=(()=>{try{const v=localStorage.getItem("tb-cat");return CATEG.includes(v)?v:THESIS}catch(_){return THESIS}})();
