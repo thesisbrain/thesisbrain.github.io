@@ -123,6 +123,14 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 .cat.bedcat .bodyg{transform-origin:160px 132px;animation:breathe 4s ease-in-out infinite}
 .cat.bedcat .bedhead{animation:bob 4s ease-in-out infinite}
 .cat.bedcat .tail{animation:sway 5s ease-in-out infinite}
+.cat.bedcat .roll{transform-box:view-box;transform-origin:130px 150px}
+.cat.bedcat.facing .roll{transform:scaleX(-1)}
+.cat.bedcat.rollR .roll{animation:rollR 1.4s ease-in-out forwards}
+.cat.bedcat.rollL .roll{animation:rollL 1.4s ease-in-out forwards}
+.cat.bedcat .hearts{transition:transform .8s ease-in-out}
+.cat.bedcat.facing .hearts{transform:translateX(-168px)}
+@keyframes rollR{0%{transform:scaleX(1)}25%{transform:scale(1,.86) translateY(8px) rotate(-5deg)}50%{transform:scale(.06,.88) translateY(10px)}75%{transform:scale(-1,.93) translateY(4px) rotate(5deg)}100%{transform:scaleX(-1)}}
+@keyframes rollL{0%{transform:scaleX(-1)}25%{transform:scale(-1,.86) translateY(8px) rotate(5deg)}50%{transform:scale(-.06,.88) translateY(10px)}75%{transform:scale(1,.93) translateY(4px) rotate(-5deg)}100%{transform:scaleX(1)}}
 .cat .heart{transform-box:fill-box;transform-origin:center;animation:heart 3.4s ease-in-out infinite}.cat .heart.h2{animation-delay:1.6s}
 @keyframes heart{0%,100%{opacity:0;transform:translateY(6px) scale(.7)}40%,70%{opacity:1;transform:translateY(-4px) scale(1)}}
 .cat .ln{transform-box:fill-box;transform-origin:0 50%;animation:typeln 3.2s steps(8,end) infinite}
@@ -315,7 +323,7 @@ const CATS={
   bed:()=>{const O=CB,ow='stroke="'+O+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';return `<svg class="cat bedcat" viewBox="0 0 260 170" aria-hidden="true">
     <path d="M18 134 Q12 112 34 110 L226 110 Q248 112 242 134 Q248 156 226 158 L34 158 Q12 156 18 134 Z" fill="#efd8ac" ${ow}/>
     <g stroke="#dcb983" stroke-width="3" opacity=".8"><path d="M64 112 V156 M104 112 V156 M144 112 V156 M184 112 V156 M224 113 V155 M22 124 H238 M22 144 H238"/></g>
-    <g class="bodyg">
+    <g class="roll"><g class="bodyg">
       <path d="M92 126 C80 92 104 58 152 56 C200 54 232 82 230 110 C229 126 220 132 204 132 L104 132 C98 132 94 130 92 126 Z" fill="${CG}" ${ow}/>
       <path d="M100 128 C100 112 114 104 130 108 C146 112 148 126 146 132 L104 132 Z" fill="${CW}"/>
       <path d="M142 62 Q148 72 144 82 M166 60 Q172 72 168 84 M190 66 Q194 78 190 88 M210 80 Q212 90 208 98" stroke="${CD}" stroke-width="5" stroke-linecap="round" fill="none"/>
@@ -339,8 +347,8 @@ const CATS={
     </g>
     <ellipse cx="70" cy="138" rx="13" ry="8" fill="${CW}" ${ow}/><ellipse cx="94" cy="140" rx="13" ry="8" fill="${CW}" ${ow}/>
     <path d="M65 138 v3 M70 137 v3 M75 138 v3 M89 140 v3 M94 139 v3 M99 140 v3" stroke="#c9b8a4" stroke-width="1.8" stroke-linecap="round"/>
-    <path class="heart" d="M196 38 c0 -5 7 -6 8 -1 c1 -5 8 -4 8 1 c0 5 -8 9 -8 11 c0 -2 -8 -6 -8 -11z" fill="#f2a29a"/>
-    <path class="heart h2" d="M226 60 c0 -4 5 -4 6 -1 c1 -3 6 -3 6 1 c0 4 -6 7 -6 8 c0 -1 -6 -4 -6 -8z" fill="#f6b9a8"/>
+    </g><g class="hearts"><path class="heart" d="M196 38 c0 -5 7 -6 8 -1 c1 -5 8 -4 8 1 c0 5 -8 9 -8 11 c0 -2 -8 -6 -8 -11z" fill="#f2a29a"/>
+    <path class="heart h2" d="M226 60 c0 -4 5 -4 6 -1 c1 -3 6 -3 6 1 c0 4 -6 7 -6 8 c0 -1 -6 -4 -6 -8z" fill="#f6b9a8"/></g>
     <g class="zzz"><text x="114" y="46">Z</text><text x="132" y="30">z</text><text x="146" y="18">z</text></g></svg>`},
   // 右下角陪伴貓
   buddy:()=>`<svg class="cat" viewBox="0 0 200 210" aria-hidden="true">${catBody()}
@@ -370,6 +378,19 @@ function buddyLoop(){
   },5000+Math.random()*5000);
 }
 buddyLoop();
+// 睡覺貓偶爾翻身
+function rollLoop(){
+  setTimeout(()=>{
+    const c=document.querySelector(".cat.bedcat");
+    if(c&&!document.hidden&&!reduceMotion&&!c.classList.contains("rollR")&&!c.classList.contains("rollL")){
+      const toRight=!c.classList.contains("facing");
+      c.classList.add(toRight?"rollR":"rollL");
+      setTimeout(()=>{c.classList.remove("rollR","rollL");c.classList.toggle("facing",toRight)},1400);
+    }
+    rollLoop();
+  },9000+Math.random()*7000);
+}
+rollLoop();
 
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.remove("hide");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.add("hide"),2600)}
 
