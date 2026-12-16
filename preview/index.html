@@ -118,6 +118,11 @@ body{background-color:var(--bg);background-image:radial-gradient(#e6d8c6 1.3px,t
 .cat .typeL,.cat .typeR{transform-box:fill-box;transform-origin:center;animation:type .5s ease-in-out infinite}
 .cat .typeR{animation-delay:.25s}
 .cat .glow{animation:glow 2s ease-in-out infinite}
+.cat .ln{transform-box:fill-box;transform-origin:0 50%;animation:typeln 3.2s steps(8,end) infinite}
+.cat .ln:nth-of-type(2){animation-delay:.8s}.cat .ln:nth-of-type(3){animation-delay:1.6s}.cat .ln:nth-of-type(4){animation-delay:2.4s}
+@keyframes typeln{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.cat.sleep2 .open,.cat.sleep2 .closed{display:none}.cat.sleep2 .happy-eyes,.cat.sleep2 .zzz{display:inline}
+.cat.sleep2 .bodyg{animation-duration:4.2s}.cat.sleep2 .tail{animation:sway 5s ease-in-out infinite}
 /* 右下角陪伴貓的偶發動作 */
 .cat.act-tilt .head{animation:tilt 2.2s ease-in-out}
 .cat.act-wash .pawA{display:inline}.cat.act-wash .pawA>*{transform-box:fill-box;transform-origin:50% 100%;animation:wash .55s ease-in-out infinite}
@@ -142,7 +147,7 @@ body{background-color:var(--bg);background-image:radial-gradient(#e6d8c6 1.3px,t
 @keyframes lick{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.2)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-16px)}}
 .logo-cat{width:58px;height:60px;flex:none}
-.pc-cat{width:60px;height:62px;flex:none}
+.pc-cat{width:66px;height:60px;flex:none}
 .login-cat{width:160px;height:168px;margin:0 auto 4px}
 .empty .empty-cat{width:260px;height:180px;margin:0 auto 8px;max-width:90%}
 #buddy{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));width:92px;height:96px;z-index:15;cursor:pointer;background:none;border:0;padding:0;min-height:0;-webkit-tap-highlight-color:transparent}
@@ -291,26 +296,30 @@ const CATS={
     <rect x="62" y="150" width="76" height="50" rx="6" fill="#b85c38"/><rect x="66" y="154" width="33" height="42" rx="3" fill="#fffaf3"/><rect x="101" y="154" width="33" height="42" rx="3" fill="#fffaf3"/>
     <path d="M71 164h22M71 172h22M71 180h16M106 164h22M106 172h22M106 180h14" stroke="#c9b8a4" stroke-width="2.5" stroke-linecap="round"/>
     <ellipse cx="66" cy="176" rx="12" ry="9" fill="${CW}" stroke="#e2e4e6" stroke-width="1.5"/><ellipse cx="134" cy="176" rx="12" ry="9" fill="${CW}" stroke="#e2e4e6" stroke-width="1.5"/></svg>`,
-  // 用電腦的小貓（標題右）
-  pc:()=>`<svg class="cat" viewBox="0 0 200 210" aria-hidden="true">
-    <ellipse cx="100" cy="178" rx="54" ry="30" fill="${CG}"/>${catFace()}
-    <ellipse class="glow" cx="100" cy="146" rx="52" ry="10" fill="#fff3c4"/>
-    <rect x="50" y="142" width="100" height="52" rx="7" fill="#8a7562"/><rect x="54" y="146" width="92" height="44" rx="5" fill="#9c8672"/>
-    <g fill="#f3ebe0" opacity=".9"><ellipse cx="100" cy="172" rx="7" ry="6"/><circle cx="91" cy="163" r="3"/><circle cx="97" cy="159" r="3"/><circle cx="103" cy="159" r="3"/><circle cx="109" cy="163" r="3"/></g>
-    <path d="M36 194 H164 L154 204 H46 Z" fill="#6b5a4a"/>
-    <g class="typeL">${paw(76,192)}</g><g class="typeR">${paw(124,192)}</g></svg>`,
-  // 躺在床上睡覺（沒有資料時）
-  bed:()=>`<svg class="cat sleep" viewBox="0 0 260 180" aria-hidden="true">
-    <ellipse cx="130" cy="150" rx="124" ry="26" fill="#cdb393"/><ellipse cx="130" cy="140" rx="116" ry="28" fill="#dcc6a8"/><ellipse cx="130" cy="134" rx="98" ry="18" fill="#e9d9c2"/>
-    <g style="--tx:70px;--ty:140px" class="tail"><path d="M60 128 C30 136 44 160 92 156 C120 154 140 152 150 150" stroke="${CG}" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M58 148 L52 155 M80 154 L78 162" stroke="${CD}" stroke-width="4.5" stroke-linecap="round"/></g>
-    <g class="bodyg" style="transform-origin:130px 150px"><ellipse cx="116" cy="116" rx="72" ry="34" fill="${CG}"/>
-      <path d="M84 88 L88 98 M104 84 L106 96 M124 84 L124 96 M66 100 L74 106" stroke="${CD}" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="160" cy="132" rx="34" ry="16" fill="${CW}"/>
-      <path d="M46 114 Q56 76 104 76 Q136 78 142 100 Q134 112 122 108 Q110 122 94 114 Q78 128 62 120 Q52 126 46 114 Z" fill="#f6e3d6"/><g fill="#d9a48f"><circle cx="76" cy="104" r="3"/><circle cx="96" cy="96" r="3"/><circle cx="112" cy="110" r="3"/><circle cx="90" cy="116" r="3"/><circle cx="120" cy="94" r="3"/></g>
-      <path d="M46 114 Q56 76 104 76 Q136 78 142 100" fill="none" stroke="#e7c9b6" stroke-width="3"/></g>
-    <g transform="translate(150 44) scale(.64) rotate(8 100 92)">${catFace()}</g>
-    <ellipse cx="196" cy="140" rx="15" ry="9" fill="${CW}" stroke="#e2e4e6" stroke-width="1.5"/><ellipse cx="220" cy="138" rx="14" ry="8" fill="${CW}" stroke="#e2e4e6" stroke-width="1.5"/>
-    <g class="zzz"><text x="226" y="40">Z</text><text x="244" y="22">z</text></g></svg>`,
+  // 用電腦的小貓（標題右）：整隻坐著，筆電在右邊
+  pc:()=>`<svg class="cat" viewBox="0 0 236 212" aria-hidden="true">
+    <g transform="translate(-8 0)">${catBody()}${catFace()}</g>
+    <ellipse class="glow" cx="182" cy="160" rx="46" ry="34" fill="#fff3c4"/>
+    <rect x="144" y="128" width="78" height="58" rx="7" fill="#6b5a4a"/><rect x="149" y="133" width="68" height="47" rx="4" fill="#fff8e6"/>
+    <rect class="ln" x="155" y="141" width="44" height="4" rx="2" fill="#c9a27a"/><rect class="ln" x="155" y="151" width="52" height="4" rx="2" fill="#c9a27a"/><rect class="ln" x="155" y="161" width="36" height="4" rx="2" fill="#b85c38"/><rect class="ln" x="155" y="171" width="46" height="4" rx="2" fill="#c9a27a"/>
+    <path d="M136 186 H230 L222 198 H128 Z" fill="#8a7562"/><path d="M146 190 H214" stroke="#a8927d" stroke-width="2"/>
+    <g class="typeR">${paw(146,186)}</g></svg>`,
+  // 仰躺在枕頭上睡覺（沒有資料時）
+  bed:()=>`<svg class="cat sleep2" viewBox="0 0 260 180" aria-hidden="true">
+    <ellipse cx="130" cy="158" rx="124" ry="18" fill="#cdb393"/><ellipse cx="130" cy="152" rx="114" ry="18" fill="#dcc6a8"/>
+    <g transform="rotate(-10 62 116)"><rect x="16" y="90" width="96" height="54" rx="24" fill="#8f9a6a"/><rect x="24" y="94" width="80" height="22" rx="11" fill="#a7b182"/></g>
+    <g class="tail" style="--tx:212px;--ty:130px"><path d="M210 130 C248 136 254 160 232 164" stroke="${CG}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M238 142 L246 138 M242 158 L250 160" stroke="${CD}" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="bodyg" style="transform-origin:150px 140px">
+      <path d="M196 102 L206 74" stroke="${CG}" stroke-width="17" stroke-linecap="round"/><path d="M208 114 L228 92" stroke="${CG}" stroke-width="17" stroke-linecap="round"/>
+      <ellipse cx="150" cy="116" rx="66" ry="36" fill="${CG}" transform="rotate(-8 150 116)"/>
+      <path d="M104 138 L110 130 M132 148 L134 140 M162 148 L162 140 M190 140 L186 132" stroke="${CD}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="148" cy="108" rx="52" ry="25" fill="${CW}" transform="rotate(-8 148 108)"/>
+      <ellipse cx="207" cy="70" rx="10" ry="9" fill="${CW}" stroke="#b7bcc2" stroke-width="2"/><ellipse cx="230" cy="88" rx="10" ry="9" fill="${CW}" stroke="#b7bcc2" stroke-width="2"/>
+      <path d="M104 98 L114 82" stroke="${CG}" stroke-width="13" stroke-linecap="round"/><path d="M122 100 L134 80" stroke="${CG}" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="116" cy="78" rx="9" ry="8" fill="${CW}" stroke="#b7bcc2" stroke-width="2"/><ellipse cx="136" cy="76" rx="9" ry="8" fill="${CW}" stroke="#b7bcc2" stroke-width="2"/>
+    </g>
+    <g transform="translate(64 96) rotate(-18) scale(.6) translate(-100 -86)">${catFace()}</g>
+    <g class="zzz"><text x="96" y="36">Z</text><text x="116" y="20">z</text></g></svg>`,
   // 右下角陪伴貓
   buddy:()=>`<svg class="cat" viewBox="0 0 200 210" aria-hidden="true">${catBody()}
     ${catFace()}<g class="pawB"><path d="M128 176 Q132 160 120 150" stroke="${CW}" stroke-width="20" stroke-linecap="round" fill="none"/>${paw(116,144)}</g><g class="pawA">${paw(70,124)}</g></svg>`,
