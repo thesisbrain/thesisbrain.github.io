@@ -39,6 +39,15 @@ header.top h1{font-size:22px;font-weight:800}
 header.top h1 span{color:var(--em)}
 header.top .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #who{font-size:13px;color:var(--mute)}
+.hcat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;padding:0 14px}
+.hcat>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:16px}
+.hcat>summary::-webkit-details-marker,.hgrp>summary::-webkit-details-marker{display:none}
+.hcat>summary span,.hgrp>summary span{font-size:13px;color:var(--mute)}
+.hgrp{border-top:1px solid var(--line);padding:8px 0}
+.hgrp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.hitem{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:none;background:var(--bg);border-radius:10px;color:var(--ink);font-size:14px;cursor:pointer}
+.homebar{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+h1{cursor:pointer}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
 nav.tabs button{flex:none;border-radius:999px;min-height:40px}
@@ -197,7 +206,7 @@ main{padding-bottom:120px}
 <div id="app" class="hide">
 <header class="top"><div class="wrap">
   <div class="cat-slot logo-cat" data-cat="read"></div>
-  <h1>論文 <span>AI</span> 大腦</h1>
+  <h1 id="homeBtn" role="link" tabindex="0" title="回首頁">論文 <span>AI</span> 大腦</h1>
   <div class="cat-slot pc-cat" data-cat="pc"></div>
   <div class="right"><span id="who"></span><button class="sm" id="reload">重新整理</button><button class="sm" id="logout">登出</button></div>
 </div></header>
@@ -209,8 +218,11 @@ main{padding-bottom:120px}
 </div></nav>
 
 <main class="wrap">
-  <div class="cats" id="cats" aria-label="類別"></div>
-  <section id="v-lib">
+  <section id="v-home">
+    <div id="home"></div>
+  </section>
+  <div class="cats hide" id="cats" aria-label="類別"></div>
+  <section id="v-lib" class="hide">
     <div class="topic card" id="topicCard">
       <div><label for="topic">我的論文題目（Claude 統整時會參考）</label><input id="topic"></div>
       <button class="sm" id="saveTopic">儲存題目</button>
@@ -452,7 +464,8 @@ $("#saveTopic").onclick=async()=>{
 // ---------- tabs
 function show(v){
   document.querySelectorAll("nav.tabs [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
-  ["lib","refs","out","how"].forEach(k=>$("#v-"+k).classList.toggle("hide",k!==v));
+  ["home","lib","refs","out","how"].forEach(k=>$("#v-"+k).classList.toggle("hide",k!==v));
+  $("#cats").classList.toggle("hide",v!=="lib");
   if(v==="out")$("#preview").textContent=md();
   window.scrollTo({top:0});
 }
@@ -561,7 +574,24 @@ $("#eMd").onclick=()=>dl(fn("草稿.md"),md(),"text/markdown;charset=utf-8");$("
 $("#eRef").onclick=()=>dl(fn("參考文獻.txt"),apaList());$("#cRef").onclick=()=>copy(apaList());
 $("#eCsv").onclick=()=>dl(fn("查詢紀錄.csv"),csv(),"text/csv;charset=utf-8");$("#cCsv").onclick=()=>copy(csv());
 
-function renderAll(){renderCats();renderLib();renderRefs();if(!$("#v-out").classList.contains("hide"))$("#preview").textContent=md()}
+// ---------- home
+function renderHome(){
+  const cats=CATEG.map(c=>{const es=entries.filter(e=>catOf(e)===c);
+    const body=groupsOf(c).map(g=>{const ge=es.filter(e=>grpOf(e)===g);
+      return `<details class="hgrp"><summary>${esc(g)}<span>${ge.length?ge.length+" 筆":"尚無資料"}</span></summary>${ge.map(e=>`<button class="hitem" data-open-cat="${esc(c)}">${esc(e.q||e.syn?.summary||"（未命名）")}</button>`).join("")}</details>`}).join("");
+    return `<details class="hcat"><summary><b>${esc(c)}</b><span>${es.length} 筆</span></summary>${body||'<p class="muted">尚無分組</p>'}</details>`}).join("");
+  $("#home").innerHTML=`<div class="homebar"><button class="sm" id="expAll">全部展開</button><button class="sm" id="colAll">全部收合</button></div>${cats}`;
+}
+function setAllDetails(open){document.querySelectorAll("#home details").forEach(d=>d.open=open)}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#homeBtn")){show("home");return}
+  if(e.target.id==="expAll"){setAllDetails(true);return}
+  if(e.target.id==="colAll"){setAllDetails(false);return}
+  const oc=e.target.closest("[data-open-cat]");
+  if(oc){curCat=oc.dataset.openCat;try{localStorage.setItem("tb-cat",curCat)}catch(_){};$("#find").value="";renderAll();show("lib")}
+});
+document.getElementById("homeBtn").addEventListener("keydown",e=>{if(e.key==="Enter")show("home")});
+function renderAll(){renderHome();renderCats();renderLib();renderRefs();if(!$("#v-out").classList.contains("hide"))$("#preview").textContent=md()}
 
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_OUT"){user=null;showLogin()}});
 boot();
